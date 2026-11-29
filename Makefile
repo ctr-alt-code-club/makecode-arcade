@@ -3,10 +3,11 @@
 export CHECK_START := $(shell date +%s)
 T := ../development/checks/timed
 H := ../development/checks/host
-OURS := githooks/pre-commit githooks/pre-push
+OURS := release.sh scripts/release-test.sh githooks/pre-commit githooks/pre-push
 
 check:
 	$(T) "Standard checks" ../development/checks/common --fork
 	$(T) "Shell lint" $(H) shellcheck --severity=warning $(OURS)
+	$(T) "Tests" scripts/release-test.sh
 
 .PHONY: check
