@@ -1,0 +1,1 @@
+n/a our code here is shell scripts, which have no coverage tool; their tests run in make check
