@@ -109,6 +109,124 @@ span.blocklyTreeLabel {
     font-weight: 500;
 }
 
+/* Ctrl Alt Code style guide (development/style-guide/README.md).
+   Colours come from the club tokens, which makecode-core's theme loads.
+   High contrast mode (#root.hc) keeps MakeCode's own colours. */
+#root:not(.hc) {
+    #mainmenu {
+        // Navy text on the orange bar: white on orange is too faint.
+        .ui.item.logo .name,
+        .ui.item.logo .name-short,
+        .username-display {
+            color: var(--cac-navy);
+        }
+
+        // Header buttons: purple outline on pale orange.
+        .username-display .ui.button {
+            background: var(--cac-orange-tint);
+            color: var(--cac-purple);
+            border: 1px solid var(--cac-purple);
+            border-radius: var(--cac-radius);
+
+            &:hover {
+                background: var(--cac-surface);
+            }
+        }
+    }
+
+    // The logo is 42-52px tall in a header bar (not the thin tutorial one).
+    #mainmenu:not(.thin) .ui.item.logo.organization img.ui.logo {
+        height: 2.75rem;
+    }
+
+    // In the editor the app name would sit under the Blocks / JavaScript
+    // switcher on narrower screens (1366px laptops), so it hides there.
+    @media only screen and (max-width: 1679px) {
+        &:not(.inHome) #mainmenu .ui.item.logo.brand {
+            display: none;
+        }
+    }
+
+    // Accent text on a light page is purple, not orange.
+    .projectsdialog .ui.segment.gallerysegment .ui.header.myproject-header > .view-all-button {
+        color: var(--cac-purple);
+
+        &:hover, &:focus {
+            border-color: var(--cac-purple);
+        }
+    }
+
+    // Main buttons are orange with navy text, not MakeCode's teal "blue".
+    .hero .ui.blue.button {
+        background: var(--cac-orange);
+        color: var(--cac-navy);
+
+        &:hover, &:focus {
+            background: var(--cac-orange-dk);
+            color: var(--cac-navy);
+        }
+    }
+
+    // The purple focus outline sits just outside the purple simulator
+    // buttons, so it shows.
+    .editor-sidebar .simtoolbar .ui.button:focus-visible {
+        outline-offset: 2px;
+    }
+
+    // Bottom bar: a white toolbar with a line along the top, and flat
+    // buttons with the club's corners.
+    #editortools {
+        background-color: var(--cac-surface);
+        border-top: 1px solid var(--cac-border);
+
+        .ui.button.download-button,
+        .ui.button.editortools-btn {
+            box-shadow: none;
+            border-radius: var(--cac-radius);
+        }
+
+        .ui.buttons > .ui.button.editortools-btn {
+            &:first-child { border-radius: var(--cac-radius) 0 0 var(--cac-radius); }
+            &:last-child { border-radius: 0 var(--cac-radius) var(--cac-radius) 0; }
+        }
+    }
+}
+
+// On laptops every button and the cloud label are the same height, so they
+// line up, and Download and Save to Cloud sit side by side at the same
+// width, instead of Download filling the space under the simulator.
+@media only screen and (min-width: @computerBreakpoint) {
+    #root:not(.hc) #editortools {
+        .ui.button.download-button,
+        .ui.button.editortools-btn {
+            height: 2.75rem;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+
+        // At least as tall as the buttons; taller if a long message wraps.
+        .cac-cloud-strip {
+            min-height: 2.75rem;
+        }
+
+        #downloadArea {
+            min-width: 0;
+            max-width: none;
+            padding-right: 0;
+        }
+
+        #saveArea {
+            min-width: 0;
+            padding-left: 15px; // a 20px gap, the same as before the cloud label
+        }
+
+        #downloadArea .ui.button.download-button,
+        #saveArea .ui.button.download-button {
+            width: 12rem;
+        }
+    }
+}
+
 /* Mobile */
 @media only screen and (max-width: @largestMobileScreen) {
 }
