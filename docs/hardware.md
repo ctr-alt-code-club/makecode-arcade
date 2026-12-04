@@ -46,7 +46,7 @@ These boards run MakeCode Arcade games. They are based on our guidelines, adhere
         "description": "It's a badge, it's an arcade, it's a PyBadge",
         "imageUrl": "/static/hardware/pybadge.jpg",
         "url": "https://www.adafruit.com/product/4200",
-        "variant": "hw---samd51"
+        "variant": "hw---samd51adafruit"
     },
     {
         "name": "BrainPad Arcade",
@@ -60,7 +60,7 @@ These boards run MakeCode Arcade games. They are based on our guidelines, adhere
         "description": "The upgraded PyBadge",
         "imageUrl": "/static/hardware/pygamer.jpg",
         "url": "https://www.adafruit.com/product/4242",
-        "variant": "hw---samd51"
+        "variant": "hw---samd51adafruit"
     },
     {
         "name": "Ovobot Xtron Pro",
@@ -74,7 +74,14 @@ These boards run MakeCode Arcade games. They are based on our guidelines, adhere
         "description": "It's the PyBadge with a zest of Machine learning",
         "imageUrl": "/static/hardware/edgebadge.jpg",
         "url": "https://www.adafruit.com/product/4400",
-        "variant": "hw---samd51"
+        "variant": "hw---samd51adafruit"
+    },
+    {
+        "name": "TomatoCube Arcade Console",
+        "description": "RP2040-based game console",
+        "imageUrl": "/static/hardware/tomatocube-arcade-console.png",
+        "url": "https://tomatocube.com/product/makecode-arcade-console-v2/",
+        "variant": "hw---rp2040"
     },
     {
         "name": "Kitronik ARCADE Max",
@@ -104,8 +111,8 @@ Shields are based on our guidelines, adhere to open source hardware reference de
 [
     {
         "name": "micro:bit Arcade Shield",
-        "description": "Use the micro:bit with an expansion board from Elecfreaks",
-        "imageUrl": "/static/hardware/arcade-shield.png",
+        "description": "ELECFREAKS micro:bit expansion board for MakeCode Arcade, DIY Programmable Game Console, and STEM Education Kit.",
+        "imageUrl": "/static/hardware/arcade-shield.jpg",
         "url": "https://shop.elecfreaks.com/products/micro-bit-retro-programming-arcade"
     },
     {
@@ -132,17 +139,23 @@ Shields are based on our guidelines, adhere to open source hardware reference de
         "imageUrl": "/static/hardware/gamekit.png",
         "url": "https://calliope.cc/en/calliope-mini/accessories/gamekit"
     },
-    { 
+    {
         "name": "Forward Education CodeCTRL",
         "description": "Code, play, and explore with this handheld micro:bit controller.",
         "imageUrl": "/static/hardware/codectrl.png",
         "url": "https://forwardedu.com/pages/codectrl-for-micro-bit"
     },
-    { 
+    {
         "name": "micro:bit Arcade Pro",
         "description": "Use the micro:bit with Arcade Pro with a big screen, d-pad and Jacdac support",
         "imageUrl": "/static/hardware/arcade-pro-ef.png",
         "url": "https://shop.elecfreaks.com/products/elecfreaks-microsoft-makecode-micro-bit-arcade-pro"
+    },
+    {
+        "name": "TomatoCube Display Shield",
+        "description": "micro:bit display shield for MakeCode Arcade",
+        "imageUrl": "/static/hardware/tomatocube-display-shield.png",
+        "url": "https://tomatocube.com/product/makecode-arcade-display-shield-for-microbit"
     }
 ]
 ```
