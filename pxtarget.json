@@ -867,6 +867,8 @@
             "functions": "#1446A0"
         },
         "defaultColorTheme": "arcade-orange",
+        "projectTools": true,
+        "whiteboard": true,
         "highContrastColorTheme": "pxt-high-contrast",
         "simAnimationEnter": "fly right in",
         "simAnimationExit": "fly right out",
