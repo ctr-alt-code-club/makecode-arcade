@@ -924,7 +924,7 @@
         "hasReferenceDocs": true,
         "python": true,
         "assetEditor": true,
-        "immersiveReader": true,
+        "immersiveReader": false,
         "tutorialCodeValidation": true,
         "multiplayer": true,
         "songEditor": true,

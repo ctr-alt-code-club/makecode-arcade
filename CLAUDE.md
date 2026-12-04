@@ -16,3 +16,20 @@ Ctrl Alt Code's fork of Microsoft's MakeCode Arcade target. With
 - **Gotchas:**
   - Public repo: security problems go in `development/OPEN_ISSUES.md`.
   - Keep Microsoft's lockfile and workflows; don't update their dependencies.
+
+## Updating from Microsoft
+
+1. Fetch Microsoft's release tag:
+   `git fetch --no-tags https://github.com/microsoft/pxt-arcade.git 'refs/tags/vX.Y.Z:refs/upstream/vX.Y.Z'`.
+   Its `package.json` names the pxt-core it needs: update makecode-core
+   to that first (its `CLAUDE.md`, "Updating from Microsoft").
+2. On a `chore/upstream-X.Y` branch, `git merge refs/upstream/vX.Y.Z`.
+   Keep our settings in clashes, and check settings Microsoft changed
+   that we relied on (in 4.2 they switched the default theme to light).
+   Remove any new dark colour theme (style guide: light pages only).
+3. `npm install --registry=https://registry.npmjs.org --package-lock=false`
+   replaces our `node_modules/pxt-core` link: put it back with
+   `rm -rf node_modules/pxt-core && ln -s "$PWD/../makecode-core" node_modules/pxt-core`.
+   Then `npm run serve`, try it, and commit the regenerated `libs/*/shims.d.ts`.
+4. Merge the PR with **"Create a merge commit", not squash**, so git keeps
+   Microsoft's history.
